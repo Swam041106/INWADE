@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energy Usage Pattern Analysis</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+  background-color: #F1EDE1;
+  font-family: 'Inter', sans-serif;
+  color: #4A4A4A;
+}
+h1, h2 {
+  font-family: 'Libre Baskerville', serif;
+  color: #1A1A1A;
+}
+</style>
+</head>
+
+<body>
+
+<div class="w-full bg-[#B11212] py-3">
+  <div class="max-w-6xl mx-auto px-8 flex justify-between">
+    <span class="text-white text-xs uppercase tracking-widest">Energy Pattern Analysis</span>
+    <span class="text-white text-xs tracking-wider">Historical Dashboard</span>
+  </div>
+</div>
+
+<main class="max-w-6xl mx-auto px-8 py-20 space-y-24">
+
+<section>
+  <h1 class="text-5xl mb-6">Energy Usage Pattern Analysis</h1>
+  <p class="text-lg max-w-3xl">{{ summary }}</p>
+</section>
+
+<section>
+  <h2 class="text-3xl mb-4">Typical Hourly Energy Usage</h2>
+  <div class="border bg-white p-8">
+    <img src="{{ url_for('static', filename=plot_file) }}" class="w-full">
+  </div>
+</section>
+
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-16">
+
+<div>
+  <h2 class="text-3xl mb-6">Key Observations</h2>
+  {% for point in key_findings %}
+    <p class="mb-3">{{ point }}</p>
+  {% endfor %}
+</div>
+
+<div class="lg:col-span-2">
+  <h2 class="text-3xl mb-6">Detected Deviations</h2>
+  <div class="border bg-white overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead class="bg-[#F1ECE6]">
+        <tr>
+          <th class="px-6 py-4 text-left">Timestamp</th>
+          <th class="px-6 py-4 text-left">Measured</th>
+          <th class="px-6 py-4 text-left">Typical</th>
+          <th class="px-6 py-4 text-left">Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in deviations %}
+        <tr class="border-t">
+          <td class="px-6 py-4">{{ row.timestamp }}</td>
+          <td class="px-6 py-4">{{ row.measured }}</td>
+          <td class="px-6 py-4">{{ row.typical }}</td>
+          <td class="px-6 py-4">{{ row.note }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</section>
+
+</main>
+
+<footer class="mt-32 py-10 border-t text-center">
+  <p class="text-xs uppercase tracking-widest text-gray-500">
+    Echelon · 2026
+  </p>
+</footer>
+
+</body>
+</html>

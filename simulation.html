@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Real-Time Energy Waste Simulation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    background-color: #F1EDE1;
+    font-family: 'Inter', sans-serif;
+    color: #4A4A4A;
+  }
+  h1, h2 {
+    font-family: 'Libre Baskerville', serif;
+    color: #1A1A1A;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="w-full bg-[#B11212] py-3">
+  <div class="max-w-6xl mx-auto px-8">
+    <span class="text-white text-xs uppercase tracking-widest">
+      Real-Time Energy Waste Simulation
+    </span>
+  </div>
+</div>
+
+<main class="max-w-6xl mx-auto px-8 py-20 space-y-20">
+
+  <!-- HEADER -->
+  <section>
+    <h1 class="text-5xl mb-4">Simulation Control Panel</h1>
+    <p class="text-lg max-w-3xl">
+      This simulation mirrors edge-side waste detection logic using
+      historical human behavior patterns.
+    </p>
+  </section>
+
+  <!-- CONTROLS -->
+  <section class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+
+    <!-- TIME + DEVICES -->
+    <div class="border border-[#B62424] bg-[#f3f2ee] p-10 space-y-8">
+
+      <h2 class="text-2xl">Simulation Inputs</h2>
+
+      <!-- TIME -->
+      <div>
+        <label class="text-sm font-medium">Simulated Hour: <span id="hourLabel">0</span>:00</label>
+        <input
+          id="hourSlider"
+          type="range"
+          min="0"
+          max="23"
+          value="0"
+          class="w-full mt-2"
+        >
+      </div>
+
+      <!-- LIGHT -->
+      <div class="flex items-center justify-between">
+        <span>Light</span>
+        <input id="lightToggle" type="checkbox" class="scale-125">
+      </div>
+
+      <!-- AC -->
+      <div class="flex items-center justify-between">
+        <span>Air Conditioner</span>
+        <input id="acToggle" type="checkbox" class="scale-125">
+      </div>
+
+      <button
+        onclick="runCheck()"
+        class="mt-6 w-full py-2 bg-[#B11212] text-white uppercase tracking-widest hover:bg-[#9e0f0f]"
+      >
+        Run Check
+      </button>
+
+    </div>
+
+    <!-- STATUS -->
+    <div class="border border-[#B62424] bg-[#f3f2ee] p-10 space-y-6">
+
+      <h2 class="text-2xl">System Status</h2>
+
+      <p><strong>Hour:</strong> <span id="statusHour">–</span></p>
+      <p><strong>Detected Mode:</strong> <span id="statusMode">–</span></p>
+      <p><strong>Checking Interval:</strong> <span id="statusInterval">–</span></p>
+
+      <div class="mt-6 p-4 border border-[#B62424] bg-[#F1EDE1]">
+        <strong>Notification</strong>
+        <p id="notification" class="mt-2 text-sm italic text-gray-600">
+          No checks performed yet.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="py-10 border-t border-[#B62424] text-center">
+  <p class="text-xs uppercase tracking-widest text-[#6A6A6A]">
+    Echelon · 2026
+  </p>
+</footer>
+
+<script>
+const hourSlider = document.getElementById("hourSlider");
+const hourLabel = document.getElementById("hourLabel");
+
+hourSlider.addEventListener("input", () => {
+  hourLabel.textContent = hourSlider.value;
+});
+
+function runCheck() {
+
+  const hour = parseInt(hourSlider.value);
+  const light = document.getElementById("lightToggle").checked;
+  const ac = document.getElementById("acToggle").checked;
+
+  fetch("/api/check", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      hour: hour,
+      light: light,
+      ac: ac
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+
+    document.getElementById("statusHour").textContent = data.hour + ":00";
+    document.getElementById("statusMode").textContent = data.mode;
+
+    if (!data.checking) {
+      document.getElementById("statusInterval").textContent = "—";
+      document.getElementById("notification").textContent = data.message;
+      return;
+    }
+
+    document.getElementById("statusInterval").textContent =
+      data.interval_minutes + " minutes";
+
+    document.getElementById("notification").textContent =
+      data.message;
+  });
+}
+</script>
+
+</body>
+</html>

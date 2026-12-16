@@ -1,0 +1,46 @@
+{
+  "behavior_by_hour": {
+    "0": "UNOCCUPIED",
+    "1": "UNOCCUPIED",
+    "2": "UNOCCUPIED",
+    "3": "UNOCCUPIED",
+    "4": "UNOCCUPIED",
+    "5": "UNOCCUPIED",
+    "6": "UNOCCUPIED",
+    "7": "OCCUPIED",
+    "8": "OCCUPIED",
+    "9": "OCCUPIED",
+    "10": "SUSPICIOUS",
+    "11": "SUSPICIOUS",
+    "12": "SUSPICIOUS",
+    "13": "SUSPICIOUS",
+    "14": "OCCUPIED",
+    "15": "OCCUPIED",
+    "16": "OCCUPIED",
+    "17": "OCCUPIED",
+    "18": "OCCUPIED",
+    "19": "OCCUPIED",
+    "20": "OCCUPIED",
+    "21": "SUSPICIOUS",
+    "22": "SUSPICIOUS",
+    "23": "SUSPICIOUS"
+  },
+  "unoccupied_hours": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "suspicious_hours": [
+    10,
+    11,
+    12,
+    13,
+    21,
+    22,
+    23
+  ]
+}

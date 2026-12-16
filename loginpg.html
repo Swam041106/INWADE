@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Infrastructure Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    background-color: #F1EDE1;
+    font-family: 'Inter', sans-serif;
+    color: #4A4A4A;
+  }
+  h1, h2 {
+    font-family: 'Libre Baskerville', serif;
+    color: #1A1A1A;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- TOP RED STRIP -->
+<div class="w-full bg-[#B11212] py-3">
+  <div class="max-w-6xl mx-auto px-8">
+    <span class="text-white text-xs uppercase tracking-widest">
+      INWADE
+    </span>
+  </div>
+</div>
+
+<!-- MAIN LOGIN AREA -->
+<main class="min-h-[80vh] flex items-center justify-center px-6">
+
+  <div class="w-full max-w-md border border-[#B62424] bg-[#f3f2ee] p-10">
+
+    <h2 class="text-2xl text-center mb-8">
+      INWADE Login
+    </h2>
+
+    <form onsubmit="return handleLogin()" class="space-y-5">
+
+      <!-- NAME -->
+      <div>
+        <label class="text-sm block mb-1">Full Name</label>
+        <input
+          type="text"
+          id="name"
+          required
+          placeholder="Enter your name"
+          class="w-full px-3 py-2 border border-[#B62424] bg-[#F1ECE6] focus:outline-none"
+        >
+      </div>
+
+      <!-- EMAIL -->
+      <div>
+        <label class="text-sm block mb-1">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          required
+          placeholder="example@email.com"
+          class="w-full px-3 py-2 border border-[#B62424] bg-[#F1ECE6] focus:outline-none"
+        >
+      </div>
+
+      <!-- PHONE -->
+      <div>
+        <label class="text-sm block mb-1">Phone Number</label>
+        <input
+          type="text"
+          id="phone"
+          required
+          placeholder="10-digit mobile number"
+          class="w-full px-3 py-2 border border-[#B62424] bg-[#F1ECE6] focus:outline-none"
+        >
+      </div>
+
+      <!-- BUTTON -->
+      <button
+        type="submit"
+        class="w-full mt-6 py-2 bg-[#B11212] text-white text-sm uppercase tracking-widest hover:bg-[#9e0f0f] transition-colors"
+      >
+        Continue
+      </button>
+
+    </form>
+
+    <p class="text-xs text-center text-[#6A6A6A] mt-6">
+      Login details stored locally for academic analysis
+    </p>
+
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="py-8 border-t border-[#B62424] text-center">
+  <p class="text-xs uppercase tracking-widest text-[#6A6A6A]">
+    Echelon · 2026
+  </p>
+</footer>
+
+<script>
+function handleLogin() {
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+
+  // VALIDATION
+  if (!email.includes("@")) {
+    alert("Email must contain @");
+    return false;
+  }
+
+  if (!/^\d{10}$/.test(phone)) {
+    alert("Phone number must be exactly 10 digits");
+    return false;
+  }
+
+  // STORE LOGIN DATA
+  const loginData = {
+    name: name,
+    email: email,
+    phone: phone,
+    login_time: new Date().toISOString()
+  };
+
+  localStorage.setItem("userLogin", JSON.stringify(loginData));
+  localStorage.setItem("isLoggedIn", "true");
+
+  // REDIRECT TO UPLOAD PAGE
+  window.location.href = "/mode";
+
+  return false;
+}
+</script>
+
+</body>
+</html>
+

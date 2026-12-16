@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Select Analysis Mode</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    background-color: #F1EDE1;
+    font-family: 'Inter', sans-serif;
+    color: #1A1A1A;
+  }
+  h1, h2 {
+    font-family: 'Crimson Pro', serif;
+  }
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #B11212;
+    transition: all 0.25s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(177,18,18,0.15);
+  }
+</style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+<div class="w-full bg-[#B11212] py-3">
+  <div class="max-w-6xl mx-auto px-8 flex justify-between">
+    <span class="text-white text-xs">  
+      <h1 class="text-4xl font-bold mb-2">Select Analysis Mode</h1>
+        <p class="text-white text-xs"> Choose how the system should operate.
+    </span>
+  </div>
+</div>
+
+<br>
+<br>
+
+<main class="flex-grow flex items-center justify-center px-10">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-5xl w-full">
+
+    <!-- REAL-TIME MODE -->
+    <a href="/simulation" class="card p-10 flex flex-col">
+      <span class="text-xs font-mono text-[#B11212] mb-4">RT-01</span>
+      <h2 class="text-3xl mb-4">Real-Time Monitoring</h2>
+      <p class="text-sm text-gray-600 mb-8">
+        Live energy waste detection using simulated device states and
+        behavior-aware decision logic.
+      </p>
+      <span class="mt-auto text-sm font-bold text-[#B11212]">
+        Initialize Mode →
+      </span>
+    </a>
+
+    <!-- HISTORICAL MODE -->
+    <a href="/upload" class="card p-10 flex flex-col">
+      <span class="text-xs font-mono text-[#B11212] mb-4">HS-02</span>
+      <h2 class="text-3xl mb-4">Historical Analysis</h2>
+      <p class="text-sm text-gray-600 mb-8">
+        Upload historical datasets to learn human behavior patterns
+        from energy consumption.
+      </p>
+      <span class="mt-auto text-sm font-bold text-[#B11212]">
+        Upload Dataset →
+      </span>
+    </a>
+
+  </div>
+</main>
+<br>
+<br>
+
+<footer class="py-6 text-center text-xs text-gray-500 border-t border-[#B11212]/20">
+  Echelon · 2026
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infrastructure Energy Analysis</title>
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    background-color: #F1EDE1;
+    font-family: 'Inter', sans-serif;
+    color: #4A4A4A;
+  }
+  h1, h2 {
+    font-family: 'Libre Baskerville', serif;
+    color: #1A1A1A;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- TOP STRIP -->
+<div class="w-full bg-[#B11212] py-3">
+  <div class="max-w-6xl mx-auto px-8">
+    <span class="text-white text-xs uppercase tracking-widest">
+      Infrastructure Energy Audit
+    </span>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="max-w-6xl mx-auto px-8 py-20">
+
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+
+  <!-- LEFT CONTENT -->
+  <div>
+    <h1 class="text-5xl leading-tight mb-6">
+      Energy Usage Pattern<br>
+      Analysis for Modern<br>
+      Infrastructure
+    </h1>
+
+    <p class="text-lg leading-relaxed mb-8">
+      Upload historical energy consumption data to detect
+      inefficiencies and invisible energy waste patterns.
+    </p>
+  </div>
+
+  <!-- UPLOAD PANEL -->
+  <form
+    id="uploadForm"
+    method="POST"
+    action="/upload"
+    enctype="multipart/form-data"
+    class="border border-[#B62424] bg-[#f3f2ee] p-10"
+  >
+
+    <h2 class="text-2xl mb-6">Upload Dataset</h2>
+
+    <!-- DROP ZONE -->
+    <div
+      id="dropZone"
+      class="h-44 flex flex-col items-center justify-center text-center
+             border border-dashed border-[#B62424]
+             cursor-pointer hover:bg-[#B11212]/5 transition-colors">
+
+      <p class="text-sm mb-2">Drag your file here</p>
+      <p class="text-xs text-[#6A6A6A]">
+        or <span class="text-[#B11212] underline">browse from your computer</span>
+      </p>
+
+      <!-- FILE INPUT -->
+      <input
+        id="fileInput"
+        name="file"
+        type="file"
+        accept=".csv,.xlsx"
+        class="hidden"
+        required
+      >
+    </div>
+
+    <p id="fileStatus" class="mt-4 text-sm hidden"></p>
+
+    <p class="mt-6 text-xs text-[#6A6A6A]">
+      Supported formats: CSV, Excel (.xlsx)
+    </p>
+
+    <!-- HIDDEN SUBMIT -->
+    <button type="submit" hidden></button>
+
+  </form>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="mt-32 py-10 border-t border-[#B62424] text-center">
+  <p class="text-xs uppercase tracking-widest text-[#6A6A6A]">
+    Academic Infrastructure Analysis · 2026
+  </p>
+</footer>
+
+<!-- INTERACTION SCRIPT -->
+<script>
+const dropZone = document.getElementById("dropZone");
+const fileInput = document.getElementById("fileInput");
+const form = document.getElementById("uploadForm");
+
+dropZone.addEventListener("click", () => {
+  fileInput.click();
+});
+
+dropZone.addEventListener("dragover", e => {
+  e.preventDefault();
+});
+
+dropZone.addEventListener("drop", e => {
+  e.preventDefault();
+  if (e.dataTransfer.files.length > 0) {
+    fileInput.files = e.dataTransfer.files;
+    form.requestSubmit();
+  }
+});
+
+fileInput.addEventListener("change", () => {
+  if (fileInput.files.length > 0) {
+    form.requestSubmit();
+  }
+});
+</script>
+
+</body>
+</html>
